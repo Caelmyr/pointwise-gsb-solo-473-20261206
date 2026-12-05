@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rivet Frame</title><link rel="stylesheet" href="style.css"><script type="module" src="src/app.mjs"></script></head>
+<body><main>
+<header><h1>Rivet Frame</h1><div class="line"><button id="save">Save frame</button><label class="file">Open frame <input id="open" type="file" accept="application/json,.json"></label></div></header>
+<div class="layout">
+<section class="visual" aria-labelledby="board-title">
+<div class="line heading"><h2 id="board-title">Test bay</h2><label class="view">View <select id="view"><option value="bars">Bar forces</option><option value="feet">Foot plate</option></select></label></div>
+<canvas id="board" width="560" height="304" aria-label="Pin joints, applied load and signed internal bar forces"></canvas>
+<div class="legend"><span><i></i>Tension</span><span><i></i>Compression</span><span><i></i>Zero force</span></div>
+</section>
+<section class="desk" aria-labelledby="test-title"><h2 id="test-title">Load test</h2>
+<div class="settings"><label>Diagonal<select id="layout"><option>AD</option><option>BC</option></select></label><label>Heavy bar<select id="heavy"></select></label></div>
+<div class="line actions"><button id="set">Set frame</button><button id="advance" class="primary">Apply next half load</button></div>
+<dl><dt>Load steps</dt><dd id="step"></dd><dt>Applied at D (x, y)</dt><dd id="load"></dd><dt>Reaction at A (x, y)</dt><dd id="supportA"></dd><dt>Reaction at B (x, y)</dt><dd id="supportB"></dd><dt>D displacement (x, y)</dt><dd id="d-shift"></dd><dt>Material</dt><dd id="material"></dd><dt>Compliance work</dt><dd id="work"></dd></dl>
+</section></div>
+<section class="tape" aria-labelledby="tape-title"><h2 id="tape-title">Bar tape</h2><table><thead><tr><th>Bar</th><th>Area</th><th>Axial force</th><th>State</th></tr></thead><tbody id="tape"></tbody></table></section>
+<footer class="line"><button id="feet">Foot PNG</button><button id="bars">Bar PNG</button><button id="csv">Bar CSV</button><p id="status" role="status"></p></footer>
+<canvas id="snapshot" width="560" height="304" hidden></canvas>
+</main></body></html>

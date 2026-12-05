@@ -1,0 +1,5 @@
+Run python3 -m http.server 8000 from this folder and open its home page.
+Set an AD or BC braced frame and choose one installed heavy bar or ordinary stock throughout.
+The load handle applies the load in two equal actual steps. The foot plate shows the applied load and support reactions. The bar plate and tape show the internal forces.
+Save the current frame and load, or open a saved frame and continue at its actual load.
+Run node --test to check the normal bench.
