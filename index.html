@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rivet Frame</title><link rel="stylesheet" href="style.css"><script type="module" src="src/app.mjs"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rivet Frame</title><link rel="stylesheet" href="style.css"><script type="module" src="src/app.mjs"></script><script type="module" src="src/cross-ui.mjs"></script></head>
 <body><main>
 <header><h1>Rivet Frame</h1><div class="line"><button id="save">Save frame</button><label class="file">Open frame <input id="open" type="file" accept="application/json,.json"></label></div></header>
 <div class="layout">
@@ -17,4 +17,110 @@
 <section class="tape" aria-labelledby="tape-title"><h2 id="tape-title">Bar tape</h2><table><thead><tr><th>Bar</th><th>Area</th><th>Axial force</th><th>State</th></tr></thead><tbody id="tape"></tbody></table></section>
 <footer class="line"><button id="feet">Foot PNG</button><button id="bars">Bar PNG</button><button id="csv">Bar CSV</button><p id="status" role="status"></p></footer>
 <canvas id="snapshot" width="560" height="304" hidden></canvas>
+
+<section class="cross-order" id="cross-order" aria-labelledby="cross-title">
+  <div class="line heading cross-heading">
+    <h2 id="cross-title">交叉撑装配工单 · 原架保留 BC 并加装 AD（六杆，双斜撑均为可拉压独立铰接杆）</h2>
+    <span id="x-status" class="status-pill" role="status">正在载入工单…</span>
+  </div>
+  <p class="cross-brief">原四点 A(0,0)、B(4,0)、C(0,3)、D(4,3) 与原约束不变：A 锁 x/y，B 锁 y。所有杆 E=100、面积 1；AD 名义跨度 5，杆轴刚度按名义长度 EA/L=20；五根现场 AD 的标称超长为 0、0.10、0.15、0.25、0.35，超长是无应力长度相对名义值之差，不改变名义坐标。接收默认限：零外力六杆峰值绝对轴力 ≤ 2.25，半载与满载 ≤ 10；开工前可收紧力限。</p>
+
+  <div class="cross-grid">
+    <div class="visual cross-board-card" aria-labelledby="x-board-title">
+      <div class="line heading"><h3 id="x-board-title">工单试架板（选中料 / 当前试件）</h3>
+        <label class="view">View <select id="x-view"><option value="bars">Bar forces</option><option value="feet">Foot plate</option></select></label>
+      </div>
+      <canvas id="x-board" width="560" height="304" aria-label="交叉撑工单板：六杆有符号轴力、D 点实际荷载与支座反力"></canvas>
+      <div class="legend"><span><i></i>Tension (+)</span><span><i></i>Compression (−)</span><span><i></i>Zero force</span></div>
+      <div class="line actions cross-downloads">
+        <button id="x-png-feet">Foot PNG</button><button id="x-png-bars">Bar PNG</button><button id="x-csv">Bar CSV</button>
+      </div>
+    </div>
+
+    <div class="desk cross-pick" aria-labelledby="x-pick-title">
+      <h3 id="x-pick-title">1 · 开工前：收紧力限与选择真实 AD</h3>
+      <div class="settings limits-grid">
+        <label>零外力峰值限 ≤<input id="x-lim-assembly" type="number" step="0.01" min="0.01" value="2.25"></label>
+        <label>半载峰值限 ≤<input id="x-lim-half" type="number" step="0.01" min="0.01" value="10"></label>
+        <label>满载峰值限 ≤<input id="x-lim-full" type="number" step="0.01" min="0.01" value="10"></label>
+      </div>
+      <p class="hint">力限只可在建立试件前收紧，建立后随试件记录锁定。下方可行性表给出零外力装配内力峰值与满载余量依据。</p>
+      <label class="stock-select-label">现场五根实领 AD
+        <select id="x-stock-select"></select>
+      </label>
+      <p class="hint" id="x-selected-hint"></p>
+      <div class="line actions">
+        <button id="x-adopt" class="primary">采用选中 AD 真实装配，建立独立试件记录</button>
+      </div>
+      <div id="x-spec-badge" class="spec-badge" hidden></div>
+    </div>
+  </div>
+
+  <section class="tape cross-stock-card" id="x-stock-card" aria-labelledby="x-stock-title">
+    <h3 id="x-stock-title">工单可行性依据 · 五根实领 AD 的零外力装配内力峰值、半载 / 满载峰值与满载余量</h3>
+    <div class="table-scroll">
+    <table class="stock-table">
+      <thead><tr><th>选料</th><th>AD 实领标</th><th>标称超长</th><th>零外力峰值 |N|</th><th>半载峰值 |N|</th><th>满载峰值 |N|</th><th>满载余量 (10−峰值)</th><th>工单结论</th></tr></thead>
+      <tbody id="x-stock-body"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="tape cross-tape-card" aria-labelledby="x-tape-title">
+    <h3 id="x-tape-title">2 · 装配后真实读数与同一试件的半载 / 满载</h3>
+    <div class="line actions">
+      <button id="x-advance" class="primary" disabled>先在上方采用一根真实 AD 建立试件</button>
+      <button id="x-save-spec" disabled>保存试件记录 JSON</button>
+      <label class="file">打开试件 / 复验记录 <input id="x-open" type="file" accept="application/json,.json"></label>
+      <button id="x-new-spec">拆换 AD / 新建试件</button>
+    </div>
+    <dl class="cross-meta">
+      <dt>试件编号</dt><dd id="x-meta-id">未建立</dd>
+      <dt>AD 实领标 / 标称超长</dt><dd id="x-meta-ad">—</dd>
+      <dt>实际载档</dt><dd id="x-meta-step">—</dd>
+      <dt>实际施加于 D</dt><dd id="x-meta-load">—</dd>
+      <dt>支反力 A (x, y)</dt><dd id="x-RA">—</dd>
+      <dt>支反力 B (x, y)</dt><dd id="x-RB">—</dd>
+      <dt>位移 B / D (x, y)</dt><dd id="x-u">—</dd>
+      <dt>当前档六杆峰值 / 限值</dt><dd id="x-peak">—</dd>
+      <dt>本档接收判定</dt><dd id="x-verdict">—</dd>
+    </dl>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Bar</th><th>端点</th><th>面积</th><th>名义长</th><th>AD 超长</th><th>有符号轴力 N</th><th>弹性伸长</th><th>拉压状态</th></tr></thead>
+      <tbody id="x-tape"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="ri-card" id="x-ri-card" aria-labelledby="x-ri-title">
+    <h3 id="x-ri-title">3 · 独立接收工位复验（保留 A 双向、B 竖向，新增 B 实测水平锁位）</h3>
+    <p class="hint">仅对原满载且原工位合格的同一原件追加；其他负载、六杆与 AD 装配件保持原样，按新支持条件重算水平夹具反力、每杆有符号轴力与接收结论。请分别录入水平实位 <strong>0</strong> 与 <strong>+0.45</strong>（小位移约定下相对原 B 座），逐次复验并各自独立保存、可独立复开。缺测、非数值或超出合法量程 [−0.50, +0.50] 的实位不能补签。</p>
+    <div class="line actions">
+      <label class="lock-input-label">B 实测水平锁位 u_Bx <input id="x-lock" type="text" inputmode="decimal" autocomplete="off" placeholder="如 0 或 +0.45"></label>
+      <button id="x-lock-0" type="button">填入 0</button>
+      <button id="x-lock-045" type="button">填入 +0.45</button>
+      <button id="x-ri-run" class="primary" disabled>按新支持条件复验并签收</button>
+      <button id="x-ri-save" disabled>保存本次复验记录 JSON</button>
+      <button id="x-ri-png" disabled>复验板 PNG</button>
+      <label class="file">复开复验记录 <input id="x-ri-open" type="file" accept="application/json,.json"></label>
+    </div>
+    <p id="x-ri-note" class="ri-note"></p>
+    <canvas id="x-ri-board" width="560" height="304" aria-label="接收工位在新 B 水平锁位条件下的六杆有符号轴力与夹具反力"></canvas>
+    <dl class="cross-meta">
+      <dt>水平夹具反力 R_Bx（有符号）</dt><dd id="x-RBx">—</dd>
+      <dt>其余反力 B_y / A(x,y)</dt><dd id="x-Rothers">—</dd>
+      <dt>复验六杆峰值 / 满载限值</dt><dd id="x-ri-peak">—</dd>
+      <dt>新工位接收结论</dt><dd id="x-ri-verdict">—</dd>
+    </dl>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Bar</th><th>新支持下有符号轴力 N</th><th>状态</th><th>原满载工位证据 N</th></tr></thead>
+      <tbody id="x-ri-tape"></tbody>
+    </table>
+    </div>
+    <div id="x-ri-list" class="ri-list" aria-live="polite"></div>
+  </section>
+  <canvas id="x-snapshot" width="560" height="304" hidden></canvas>
+</section>
 </main></body></html>

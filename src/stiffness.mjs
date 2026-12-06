@@ -1,4 +1,4 @@
-function solve(matrix, vector) {
+export function solve(matrix, vector) {
   const rows = matrix.map((row, index) => [...row, vector[index]]);
   const n = vector.length;
   const threshold = Math.max(...matrix.flat().map(Math.abs)) * 1e-12;

@@ -3,3 +3,28 @@ Set an AD or BC braced frame and choose one installed heavy bar or ordinary stoc
 The load handle applies the load in two equal actual steps. The foot plate shows the applied load and support reactions. The bar plate and tape show the internal forces.
 Save the current frame and load, or open a saved frame and continue at its actual load.
 Run node --test to check the normal bench.
+
+Cross-brace assembly work order (section “交叉撑装配工单”, below the original bench):
+The original A(0,0), B(4,0), C(0,3), D(4,3) frame and supports stay (A locks x/y, B locks y);
+BC is retained and a real AD is added, so six independent pinned bars (all E=100, area 1) carry
+signed tension and compression. AD nominal span is 5 and its stiffness uses nominal EA/L=20.
+Five real AD pieces have nominal overlengths 0, 0.10, 0.15, 0.25, 0.35 (stress-free length minus
+nominal length; nominal coordinates do not change). The feasibility table reports the zero-external
+assembly peak, the half/full load peaks and the full-load margin for every tag. Default receiving
+limits are 2.25 at zero external force and 10 at half/full load; the limits may be tightened only
+before a specimen is created. Under the defaults AD/0.15, AD/0.25 and AD/0.35 are feasible;
+AD/0.00 and AD/0.10 exceed the full-load limit.
+Pick one real AD tag and create an independent specimen record: the board and tape immediately show
+the true zero-external signed bar forces and support reactions (the lack-of-fit assembly is
+self-equilibrated, so reactions are 0). Then apply the same D(6,-8) load as two actual half/full
+steps to that one specimen only. Save the specimen JSON at any point (especially the half-load
+record); reopening it locks the original AD material and only lets you continue with that same
+piece. Choosing another AD or “拆换 AD / 新建试件” starts a new specimen.
+The receiving-station card appends an independent re-inspection to a full-load qualified specimen:
+it keeps A x/y and B y and adds the measured B horizontal lock u_Bx. Enter a measured position such
+as 0 or +0.45 and sign the recheck; the page recomputes the horizontal fixture reaction, every
+signed bar force and the acceptance verdict under the new support condition, and each recheck can be
+saved and reopened as its own JSON (the original full proof is embedded). Missing, non-numeric or
+out-of-range positions (legal range -0.50..+0.50) are rejected and cannot be back-signed.
+Cross PNG figures and the six-bar CSV download carry signed forces, actual load step, the AD issue
+tag and overlength; specimen and re-inspection JSON files are verified on reopen.
