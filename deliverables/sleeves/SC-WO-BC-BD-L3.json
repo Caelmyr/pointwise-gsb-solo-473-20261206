@@ -1,0 +1,48 @@
+{
+  "schema": "rivet-frame/sleeve-card@1",
+  "status": "accept",
+  "verdict": "收",
+  "barId": "BC",
+  "signedAxial": -7.500000000000007,
+  "compressionPressure": 7.500000000000007,
+  "area": 1,
+  "section": "solid-round",
+  "momentInertia": 0.07957747154594767,
+  "modulus": 100,
+  "barLength": 5,
+  "effectiveLength": 3,
+  "criticalLoad": 8.726646259971648,
+  "geometricLengthCritical": 3.141592653589793,
+  "geometricLengthMisuseChangesVerdict": true,
+  "utilization": 0.8594366926962356,
+  "margin": 1.2266462599716412,
+  "note": "实际压力 7.5000 < 欧拉临界 8.7266（L_eff=3），无失稳风险，套卡收。",
+  "source": {
+    "workOrderId": "WO-BC-BD",
+    "workOrderSchema": "rivet-frame/work-order@1",
+    "config": {
+      "layout": "BC",
+      "heavy": "BD"
+    },
+    "steps": 2,
+    "load": [
+      6,
+      -8
+    ],
+    "barRecomputed": {
+      "axial": -7.500000000000007,
+      "area": 1,
+      "length": 5,
+      "stress": -7.500000000000007
+    }
+  },
+  "cardId": "SC-WO-BC-BD-L3",
+  "kind": "lateral-protection-sleeve-card",
+  "issuedAt": "2026-12-05T10:00:00Z",
+  "formula": {
+    "euler": "P_cr = pi^2 * E * I / L_eff^2",
+    "roundI": "I = A^2 / (4*pi)",
+    "lengthUsed": "effectiveLength (measured on the sleeve card)",
+    "lengthNotUsed": "barLength between B and C (geometric original length 5)"
+  }
+}

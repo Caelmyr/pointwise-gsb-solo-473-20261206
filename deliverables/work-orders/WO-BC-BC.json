@@ -1,0 +1,1019 @@
+{
+  "schema": "rivet-frame/work-order@1",
+  "woId": "WO-BC-BC",
+  "title": "BC 架补强工单 · 只加粗 BC 一根 A=2 圆杆",
+  "issuedAt": "2026-12-05T09:02:00Z+08:00",
+  "note": "另一可做装法（柔度最小）：只加粗 BC 一根 A=2 圆杆，M=24，C=6.81375，max|σ|=8≤9。未采用，作为备选工单留档，可随时在工单台重新采纳（会生成新工单）。",
+  "frame": {
+    "layout": "BC",
+    "config": {
+      "layout": "BC",
+      "heavy": "BC"
+    },
+    "nodes": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        4,
+        0
+      ],
+      "C": [
+        0,
+        3
+      ],
+      "D": [
+        4,
+        3
+      ]
+    },
+    "fixities": {
+      "A": [
+        true,
+        true
+      ],
+      "B": [
+        false,
+        true
+      ],
+      "C": [
+        false,
+        false
+      ],
+      "D": [
+        false,
+        false
+      ]
+    },
+    "load": {
+      "node": "D",
+      "vector": [
+        6,
+        -8
+      ]
+    },
+    "E": 100,
+    "originalArea": 1,
+    "heavyArea": 2,
+    "maxHeavyBars": 1
+  },
+  "limits": {
+    "complianceMax": 7.6,
+    "stressAbsMax": 9
+  },
+  "comparison": [
+    {
+      "key": "BC:stock",
+      "layout": "BC",
+      "heavy": null,
+      "heavyBars": [],
+      "heavyCount": 0,
+      "material": 19,
+      "compliance": 8.220000000000004,
+      "complianceByBars": 8.220000000000011,
+      "complianceIdentityError": 7.105427357601002e-15,
+      "maxAbsStress": 8,
+      "maxStressBar": "BD",
+      "feasible": false,
+      "violations": [
+        {
+          "code": "compliance",
+          "label": "柔度 8.22 > 限值 7.6",
+          "metric": "compliance",
+          "actual": 8.220000000000004,
+          "limit": 7.6
+        }
+      ],
+      "frontier": false,
+      "role": null,
+      "dominatedBy": null,
+      "qualifiedReinforcement": false,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000006,
+          "stress": 6.000000000000006,
+          "absStress": 6.000000000000006,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.500000000000004,
+          "stress": 4.500000000000004,
+          "absStress": 4.500000000000004,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 1,
+          "length": 3,
+          "axial": -8,
+          "stress": -8,
+          "absStress": 8,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000003,
+          "stress": 6.000000000000003,
+          "absStress": 6.000000000000003,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 1,
+          "length": 5,
+          "axial": -7.500000000000007,
+          "stress": -7.500000000000007,
+          "absStress": 7.500000000000007,
+          "kind": "compression"
+        }
+      ]
+    },
+    {
+      "key": "BC:AB",
+      "layout": "BC",
+      "heavy": "AB",
+      "heavyBars": [
+        "AB"
+      ],
+      "heavyCount": 1,
+      "material": 23,
+      "compliance": 7.500000000000001,
+      "complianceByBars": 7.500000000000002,
+      "complianceIdentityError": 8.881784197001252e-16,
+      "maxAbsStress": 8,
+      "maxStressBar": "BD",
+      "feasible": true,
+      "violations": [],
+      "frontier": false,
+      "role": null,
+      "dominatedBy": [
+        "BD"
+      ],
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 2,
+          "length": 4,
+          "axial": 6.000000000000002,
+          "stress": 3.000000000000001,
+          "absStress": 3.000000000000001,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.500000000000003,
+          "stress": 4.500000000000003,
+          "absStress": 4.500000000000003,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 1,
+          "length": 3,
+          "axial": -8,
+          "stress": -8,
+          "absStress": 8,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 6,
+          "stress": 6,
+          "absStress": 6,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 1,
+          "length": 5,
+          "axial": -7.500000000000002,
+          "stress": -7.500000000000002,
+          "absStress": 7.500000000000002,
+          "kind": "compression"
+        }
+      ]
+    },
+    {
+      "key": "BC:AC",
+      "layout": "BC",
+      "heavy": "AC",
+      "heavyBars": [
+        "AC"
+      ],
+      "heavyCount": 1,
+      "material": 22,
+      "compliance": 7.916250000000005,
+      "complianceByBars": 7.9162500000000104,
+      "complianceIdentityError": 5.329070518200751e-15,
+      "maxAbsStress": 8,
+      "maxStressBar": "BD",
+      "feasible": false,
+      "violations": [
+        {
+          "code": "compliance",
+          "label": "柔度 7.91625 > 限值 7.6",
+          "metric": "compliance",
+          "actual": 7.916250000000005,
+          "limit": 7.6
+        }
+      ],
+      "frontier": false,
+      "role": null,
+      "dominatedBy": null,
+      "qualifiedReinforcement": false,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000007,
+          "stress": 6.000000000000007,
+          "absStress": 6.000000000000007,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 2,
+          "length": 3,
+          "axial": 4.500000000000005,
+          "stress": 2.2500000000000027,
+          "absStress": 2.2500000000000027,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 1,
+          "length": 3,
+          "axial": -8,
+          "stress": -8,
+          "absStress": 8,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 6,
+          "stress": 6,
+          "absStress": 6,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 1,
+          "length": 5,
+          "axial": -7.500000000000009,
+          "stress": -7.500000000000009,
+          "absStress": 7.500000000000009,
+          "kind": "compression"
+        }
+      ]
+    },
+    {
+      "key": "BC:BD",
+      "layout": "BC",
+      "heavy": "BD",
+      "heavyBars": [
+        "BD"
+      ],
+      "heavyCount": 1,
+      "material": 22,
+      "compliance": 7.260000000000004,
+      "complianceByBars": 7.260000000000011,
+      "complianceIdentityError": 7.105427357601002e-15,
+      "maxAbsStress": 7.500000000000007,
+      "maxStressBar": "BC",
+      "feasible": true,
+      "violations": [],
+      "frontier": true,
+      "role": "material-min",
+      "dominatedBy": null,
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000006,
+          "stress": 6.000000000000006,
+          "absStress": 6.000000000000006,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.500000000000004,
+          "stress": 4.500000000000004,
+          "absStress": 4.500000000000004,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 2,
+          "length": 3,
+          "axial": -8,
+          "stress": -4,
+          "absStress": 4,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000003,
+          "stress": 6.000000000000003,
+          "absStress": 6.000000000000003,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 1,
+          "length": 5,
+          "axial": -7.500000000000007,
+          "stress": -7.500000000000007,
+          "absStress": 7.500000000000007,
+          "kind": "compression"
+        }
+      ]
+    },
+    {
+      "key": "BC:CD",
+      "layout": "BC",
+      "heavy": "CD",
+      "heavyBars": [
+        "CD"
+      ],
+      "heavyCount": 1,
+      "material": 23,
+      "compliance": 7.500000000000004,
+      "complianceByBars": 7.50000000000001,
+      "complianceIdentityError": 5.329070518200751e-15,
+      "maxAbsStress": 8,
+      "maxStressBar": "BD",
+      "feasible": true,
+      "violations": [],
+      "frontier": false,
+      "role": null,
+      "dominatedBy": [
+        "BD"
+      ],
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000006,
+          "stress": 6.000000000000006,
+          "absStress": 6.000000000000006,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.500000000000004,
+          "stress": 4.500000000000004,
+          "absStress": 4.500000000000004,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 1,
+          "length": 3,
+          "axial": -8,
+          "stress": -8,
+          "absStress": 8,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 2,
+          "length": 4,
+          "axial": 6,
+          "stress": 3,
+          "absStress": 3,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 1,
+          "length": 5,
+          "axial": -7.500000000000007,
+          "stress": -7.500000000000007,
+          "absStress": 7.500000000000007,
+          "kind": "compression"
+        }
+      ]
+    },
+    {
+      "key": "BC:BC",
+      "layout": "BC",
+      "heavy": "BC",
+      "heavyBars": [
+        "BC"
+      ],
+      "heavyCount": 1,
+      "material": 24,
+      "compliance": 6.813749999999999,
+      "complianceByBars": 6.813749999999999,
+      "complianceIdentityError": 0,
+      "maxAbsStress": 8,
+      "maxStressBar": "BD",
+      "feasible": true,
+      "violations": [],
+      "frontier": true,
+      "role": "compliance-min",
+      "dominatedBy": null,
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 5.999999999999999,
+          "stress": 5.999999999999999,
+          "absStress": 5.999999999999999,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.5,
+          "stress": 4.5,
+          "absStress": 4.5,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 1,
+          "length": 3,
+          "axial": -8,
+          "stress": -8,
+          "absStress": 8,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 5.999999999999997,
+          "stress": 5.999999999999997,
+          "absStress": 5.999999999999997,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 2,
+          "length": 5,
+          "axial": -7.499999999999999,
+          "stress": -3.7499999999999996,
+          "absStress": 3.7499999999999996,
+          "kind": "compression"
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "selectedHeavy": "BC",
+    "selected": {
+      "key": "BC:BC",
+      "layout": "BC",
+      "heavy": "BC",
+      "heavyBars": [
+        "BC"
+      ],
+      "heavyCount": 1,
+      "material": 24,
+      "compliance": 6.813749999999999,
+      "complianceByBars": 6.813749999999999,
+      "complianceIdentityError": 0,
+      "maxAbsStress": 8,
+      "maxStressBar": "BD",
+      "feasible": true,
+      "violations": [],
+      "frontier": true,
+      "role": "compliance-min",
+      "dominatedBy": null,
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 5.999999999999999,
+          "stress": 5.999999999999999,
+          "absStress": 5.999999999999999,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.5,
+          "stress": 4.5,
+          "absStress": 4.5,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 1,
+          "length": 3,
+          "axial": -8,
+          "stress": -8,
+          "absStress": 8,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 5.999999999999997,
+          "stress": 5.999999999999997,
+          "absStress": 5.999999999999997,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 2,
+          "length": 5,
+          "axial": -7.499999999999999,
+          "stress": -3.7499999999999996,
+          "absStress": 3.7499999999999996,
+          "kind": "compression"
+        }
+      ]
+    },
+    "materialSavingChoice": {
+      "key": "BC:BD",
+      "layout": "BC",
+      "heavy": "BD",
+      "heavyBars": [
+        "BD"
+      ],
+      "heavyCount": 1,
+      "material": 22,
+      "compliance": 7.260000000000004,
+      "complianceByBars": 7.260000000000011,
+      "complianceIdentityError": 7.105427357601002e-15,
+      "maxAbsStress": 7.500000000000007,
+      "maxStressBar": "BC",
+      "feasible": true,
+      "violations": [],
+      "frontier": true,
+      "role": "material-min",
+      "dominatedBy": null,
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000006,
+          "stress": 6.000000000000006,
+          "absStress": 6.000000000000006,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.500000000000004,
+          "stress": 4.500000000000004,
+          "absStress": 4.500000000000004,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 2,
+          "length": 3,
+          "axial": -8,
+          "stress": -4,
+          "absStress": 4,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000003,
+          "stress": 6.000000000000003,
+          "absStress": 6.000000000000003,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 1,
+          "length": 5,
+          "axial": -7.500000000000007,
+          "stress": -7.500000000000007,
+          "absStress": 7.500000000000007,
+          "kind": "compression"
+        }
+      ]
+    },
+    "complianceSavingChoice": {
+      "key": "BC:BC",
+      "layout": "BC",
+      "heavy": "BC",
+      "heavyBars": [
+        "BC"
+      ],
+      "heavyCount": 1,
+      "material": 24,
+      "compliance": 6.813749999999999,
+      "complianceByBars": 6.813749999999999,
+      "complianceIdentityError": 0,
+      "maxAbsStress": 8,
+      "maxStressBar": "BD",
+      "feasible": true,
+      "violations": [],
+      "frontier": true,
+      "role": "compliance-min",
+      "dominatedBy": null,
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 5.999999999999999,
+          "stress": 5.999999999999999,
+          "absStress": 5.999999999999999,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.5,
+          "stress": 4.5,
+          "absStress": 4.5,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 1,
+          "length": 3,
+          "axial": -8,
+          "stress": -8,
+          "absStress": 8,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 5.999999999999997,
+          "stress": 5.999999999999997,
+          "absStress": 5.999999999999997,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 2,
+          "length": 5,
+          "axial": -7.499999999999999,
+          "stress": -3.7499999999999996,
+          "absStress": 3.7499999999999996,
+          "kind": "compression"
+        }
+      ]
+    },
+    "alternative": {
+      "key": "BC:BD",
+      "layout": "BC",
+      "heavy": "BD",
+      "heavyBars": [
+        "BD"
+      ],
+      "heavyCount": 1,
+      "material": 22,
+      "compliance": 7.260000000000004,
+      "complianceByBars": 7.260000000000011,
+      "complianceIdentityError": 7.105427357601002e-15,
+      "maxAbsStress": 7.500000000000007,
+      "maxStressBar": "BC",
+      "feasible": true,
+      "violations": [],
+      "frontier": true,
+      "role": "material-min",
+      "dominatedBy": null,
+      "qualifiedReinforcement": true,
+      "bars": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000006,
+          "stress": 6.000000000000006,
+          "absStress": 6.000000000000006,
+          "kind": "tension"
+        },
+        {
+          "id": "AC",
+          "a": "A",
+          "b": "C",
+          "area": 1,
+          "length": 3,
+          "axial": 4.500000000000004,
+          "stress": 4.500000000000004,
+          "absStress": 4.500000000000004,
+          "kind": "tension"
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "area": 2,
+          "length": 3,
+          "axial": -8,
+          "stress": -4,
+          "absStress": 4,
+          "kind": "compression"
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "area": 1,
+          "length": 4,
+          "axial": 6.000000000000003,
+          "stress": 6.000000000000003,
+          "absStress": 6.000000000000003,
+          "kind": "tension"
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "area": 1,
+          "length": 5,
+          "axial": -7.500000000000007,
+          "stress": -7.500000000000007,
+          "absStress": 7.500000000000007,
+          "kind": "compression"
+        }
+      ]
+    },
+    "dominated": [
+      {
+        "heavy": "AB",
+        "material": 23,
+        "compliance": 7.500000000000001,
+        "dominatedBy": [
+          "BD"
+        ]
+      },
+      {
+        "heavy": "CD",
+        "material": 23,
+        "compliance": 7.500000000000004,
+        "dominatedBy": [
+          "BD"
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "heavy": null,
+        "material": 19,
+        "compliance": 8.220000000000004,
+        "reasons": [
+          "柔度 8.22 > 限值 7.6"
+        ]
+      },
+      {
+        "heavy": "AC",
+        "material": 22,
+        "compliance": 7.916250000000005,
+        "reasons": [
+          "柔度 7.91625 > 限值 7.6"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "steps": 2,
+    "load": [
+      6,
+      -8
+    ],
+    "full": true,
+    "status": "alternative-recorded",
+    "stages": [
+      {
+        "stage": "mounted",
+        "steps": 0,
+        "label": "装架/建工单",
+        "reached": true
+      },
+      {
+        "stage": "half",
+        "steps": 1,
+        "load": [
+          3,
+          -4
+        ],
+        "label": "第一档半载（可存档重开）",
+        "reached": true
+      },
+      {
+        "stage": "full",
+        "steps": 2,
+        "load": [
+          6,
+          -8
+        ],
+        "label": "第二档满载",
+        "reached": true
+      }
+    ],
+    "archives": {
+      "full": "archives/frame-BC-BC-full.json"
+    },
+    "signoffs": [
+      {
+        "id": "SIGN-WO-BC-BC-OPTION",
+        "stage": "alternative",
+        "at": "2026-12-05T09:02:00Z",
+        "by": "补强工单台",
+        "decision": "柔度优先备选；与所选 BD 同为帕累托非支配解。"
+      }
+    ]
+  },
+  "results": {
+    "material": 24,
+    "compliance": 6.813749999999999,
+    "complianceByBars": 6.813749999999999,
+    "complianceIdentityError": 0,
+    "maxAbsStress": 8,
+    "maxStressBar": "BD",
+    "bars": [
+      {
+        "id": "AB",
+        "a": "A",
+        "b": "B",
+        "area": 1,
+        "length": 4,
+        "axial": 5.999999999999999,
+        "stress": 5.999999999999999,
+        "absStress": 5.999999999999999,
+        "kind": "tension"
+      },
+      {
+        "id": "AC",
+        "a": "A",
+        "b": "C",
+        "area": 1,
+        "length": 3,
+        "axial": 4.5,
+        "stress": 4.5,
+        "absStress": 4.5,
+        "kind": "tension"
+      },
+      {
+        "id": "BD",
+        "a": "B",
+        "b": "D",
+        "area": 1,
+        "length": 3,
+        "axial": -8,
+        "stress": -8,
+        "absStress": 8,
+        "kind": "compression"
+      },
+      {
+        "id": "CD",
+        "a": "C",
+        "b": "D",
+        "area": 1,
+        "length": 4,
+        "axial": 5.999999999999997,
+        "stress": 5.999999999999997,
+        "absStress": 5.999999999999997,
+        "kind": "tension"
+      },
+      {
+        "id": "BC",
+        "a": "B",
+        "b": "C",
+        "area": 2,
+        "length": 5,
+        "axial": -7.499999999999999,
+        "stress": -3.7499999999999996,
+        "absStress": 3.7499999999999996,
+        "kind": "compression"
+      }
+    ],
+    "limitsOk": true
+  }
+}

@@ -1,1 +1,1 @@
-{"name":"rivet-frame","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test"}}
+{"name":"rivet-frame","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","build:artifacts":"node scripts/build_artifacts.mjs","browser:check":"python3 scripts/browser_check.py","verify":"node scripts/verify.mjs"}}

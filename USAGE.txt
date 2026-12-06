@@ -1,5 +1,28 @@
 Run python3 -m http.server 8000 from this folder and open its home page.
-Set an AD or BC braced frame and choose one installed heavy bar or ordinary stock throughout.
-The load handle applies the load in two equal actual steps. The foot plate shows the applied load and support reactions. The bar plate and tape show the internal forces.
-Save the current frame and load, or open a saved frame and continue at its actual load.
-Run node --test to check the normal bench.
+
+The home page is a four-station workbench (tabs / hash links):
+  1. 原台加载 (bench)  - the original Rivet Frame load bench, unchanged:
+     Set an AD or BC braced frame and choose one installed heavy bar or ordinary stock throughout.
+     The load handle applies the load in two equal actual steps. The foot plate shows the applied
+     load and support reactions. The bar plate and tape show the internal forces.
+     Save the current frame and load, or open a saved frame and continue at its actual load.
+  2. 原件接收 (#originals) - verify the shipped AD/BC original packages: real topology, actual
+     (6,-8) load at D, identical foot plates A(-6,-4.5)/B(0,12.5), AD tension +7.5 vs BC
+     compression -7.5, true zero bars kept as rows, swapped ticket / incomplete package rejection.
+  3. 补强工单 (#wo) - BC reinforcement comparison for all real one-bar replacements
+     (M=sum L*A, C=F*u=sum N^2 L/(EA), limits C<=7.6 and |sigma|<=9). BD is the adopted
+     material-minimum choice (M=22, C=7.26); BC is the compliant compliance-minimum alternative
+     (M=24, C=6.81375); AB/CD are dominated by BD; AC fails compliance. Adopt, load in two real
+     handle steps, save/reopen the half archive, sign off; records stay in the ledger.
+  4. 套卡复核 (#sleeve) - independent sleeve cards against the completed WO-BC-BD:
+     BC N=-7.5 compression, A=1 solid round I=A^2/(4pi), P_cr=pi^2 E I / L_eff^2.
+     Measured L_eff=3 -> accept (Pcr=8.726646); L_eff=5 -> reject (Pcr=3.141593);
+     missing reading -> pending; tension bars exempt; geometric bar length / sign traps detected.
+
+Commands:
+  node --test                 # all 59 tests
+  node scripts/build_artifacts.mjs
+  python3 scripts/browser_check.py
+  node scripts/verify.mjs
+
+Delivered records and exported PNGs live in deliverables/ (see deliverables/README.md).

@@ -1,0 +1,123 @@
+{
+  "schema": "rivet-frame/original@1",
+  "kind": "original-bench",
+  "layout": "AD",
+  "title": "Rivet Frame 原台原件 · AD 斜撑 · D 点实载 (6,-8)",
+  "issuedAt": "2026-12-05",
+  "geometry": {
+    "nodes": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        4,
+        0
+      ],
+      "C": [
+        0,
+        3
+      ],
+      "D": [
+        4,
+        3
+      ]
+    },
+    "fixities": {
+      "A": [
+        true,
+        true
+      ],
+      "B": [
+        false,
+        true
+      ],
+      "C": [
+        false,
+        false
+      ],
+      "D": [
+        false,
+        false
+      ]
+    }
+  },
+  "topology": {
+    "memberIds": [
+      "AB",
+      "AC",
+      "BD",
+      "CD",
+      "AD"
+    ],
+    "members": [
+      {
+        "id": "AB",
+        "a": "A",
+        "b": "B",
+        "area": 1,
+        "modulus": 100,
+        "length": 4
+      },
+      {
+        "id": "AC",
+        "a": "A",
+        "b": "C",
+        "area": 1,
+        "modulus": 100,
+        "length": 3
+      },
+      {
+        "id": "BD",
+        "a": "B",
+        "b": "D",
+        "area": 1,
+        "modulus": 100,
+        "length": 3
+      },
+      {
+        "id": "CD",
+        "a": "C",
+        "b": "D",
+        "area": 1,
+        "modulus": 100,
+        "length": 4
+      },
+      {
+        "id": "AD",
+        "a": "A",
+        "b": "D",
+        "area": 1,
+        "modulus": 100,
+        "length": 5
+      }
+    ],
+    "diagonal": "AD"
+  },
+  "foot": {
+    "load": [
+      6,
+      -8
+    ],
+    "A": [
+      -6,
+      -4.5
+    ],
+    "B": [
+      0,
+      12.5
+    ]
+  },
+  "archive": {
+    "schema": "rivet-frame/load@1",
+    "config": {
+      "layout": "AD",
+      "heavy": ""
+    },
+    "events": [
+      "load",
+      "load"
+    ]
+  },
+  "provenance": "negative fixture: received original is missing ticket and load records"
+}

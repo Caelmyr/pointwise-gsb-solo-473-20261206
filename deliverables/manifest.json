@@ -1,0 +1,236 @@
+{
+  "schema": "rivet-frame/deliverables-manifest@1",
+  "generatedBy": "scripts/build_artifacts.mjs",
+  "generatedAt": "2026-12-05",
+  "headline": {
+    "foot": {
+      "A": [
+        -6,
+        -4.5
+      ],
+      "B": [
+        0,
+        12.5
+      ],
+      "load": [
+        6,
+        -8
+      ],
+      "pixelIdenticalPair": "see png-check.json"
+    },
+    "originalDiagonal": {
+      "AD": "tension +7.5",
+      "BC": "compression -7.5"
+    },
+    "selectedWorkOrder": "WO-BC-BD",
+    "selected": {
+      "heavy": "BD",
+      "material": 22,
+      "compliance": 7.26,
+      "complianceLimit": 7.6,
+      "maxAbsStress": 7.5,
+      "stressLimit": 9
+    },
+    "alternative": {
+      "heavy": "BC",
+      "material": 24,
+      "compliance": 6.81375,
+      "maxAbsStress": 8
+    },
+    "dominated": [
+      {
+        "heavy": "AB",
+        "material": 23,
+        "compliance": 7.5,
+        "dominatedBy": "BD"
+      },
+      {
+        "heavy": "CD",
+        "material": 23,
+        "compliance": 7.5,
+        "dominatedBy": "BD"
+      }
+    ],
+    "rejectedOptions": [
+      {
+        "heavy": "AC",
+        "compliance": 7.91625
+      },
+      {
+        "heavy": null,
+        "compliance": 8.22
+      }
+    ],
+    "sleeves": {
+      "L3": {
+        "effectiveLength": 3,
+        "I": 0.07957747154594767,
+        "criticalLoad": 8.726646259971648,
+        "pressure": 7.5,
+        "verdict": "收"
+      },
+      "L5": {
+        "effectiveLength": 5,
+        "I": 0.07957747154594767,
+        "criticalLoad": 3.141592653589793,
+        "pressure": 7.5,
+        "verdict": "退"
+      },
+      "missing": {
+        "verdict": "待补"
+      }
+    }
+  },
+  "originals": {
+    "AD": {
+      "package": "originals/AD/original-package.json",
+      "footPng": "originals/AD/foot.png",
+      "barsPng": "originals/AD/bars.png",
+      "csv": "originals/AD/bars.csv",
+      "halfCsv": "originals/AD/bars-half.csv",
+      "footPlate": "originals/AD/foot-plate.json",
+      "frameHalf": "originals/AD/frame-half.json",
+      "frameFull": "originals/AD/frame-full.json"
+    },
+    "BC": {
+      "package": "originals/BC/original-package.json",
+      "footPng": "originals/BC/foot.png",
+      "barsPng": "originals/BC/bars.png",
+      "csv": "originals/BC/bars.csv",
+      "halfCsv": "originals/BC/bars-half.csv",
+      "footPlate": "originals/BC/foot-plate.json",
+      "frameHalf": "originals/BC/frame-half.json",
+      "frameFull": "originals/BC/frame-full.json"
+    }
+  },
+  "negativeFixtures": [
+    "swapped/AD-with-BC-ticket.json",
+    "swapped/AD-incomplete.json"
+  ],
+  "archives": [
+    "archives/frame-BC-BD-half.json",
+    "archives/frame-BC-BD-full.json",
+    "archives/frame-BC-BC-full.json"
+  ],
+  "workOrders": [
+    "work-orders/WO-BC-BD.json",
+    "work-orders/WO-BC-BC.json"
+  ],
+  "sleeveCards": [
+    "sleeves/SC-WO-BC-BD-L3.json",
+    "sleeves/SC-WO-BC-BD-L5.json",
+    "sleeves/SC-WO-BC-BD-MISSING.json"
+  ],
+  "files": [
+    {
+      "path": "originals/AD/original-package.json",
+      "sha256": "0f00a77a9aa204d0ebee231fc251db0e0f6f1a97a245e93ebbcac89959e1b829",
+      "bytes": 3305
+    },
+    {
+      "path": "originals/AD/foot-plate.json",
+      "sha256": "df72fe7f7dc7b49573e085cfc6e7aa2977bf135dc65877cecb72a9dbea82b7db",
+      "bytes": 95
+    },
+    {
+      "path": "originals/AD/bars.csv",
+      "sha256": "dead196f0b70e87a56f4cadc680d29b6de6d44cf83b0414345633a4a387a0c97",
+      "bytes": 404
+    },
+    {
+      "path": "originals/AD/bars-half.csv",
+      "sha256": "9b1d56ae8f59b6b5090418640875e46045b6b239f29581395850fd20469f86f5",
+      "bytes": 402
+    },
+    {
+      "path": "originals/AD/frame-half.json",
+      "sha256": "9b9b65226504472c3b39707a76b30afbdea91049309f9969b4ac36ea44cdd95a",
+      "bytes": 86
+    },
+    {
+      "path": "originals/AD/frame-full.json",
+      "sha256": "f2ae9f60075ee9223cf556694d60c81c8a23efb27c6f4aa1b2e040e0522cf0e9",
+      "bytes": 93
+    },
+    {
+      "path": "originals/BC/original-package.json",
+      "sha256": "e99368eafa969b10b66cc2a595aa440d3a924942c906bd50b213f0c225ca5b84",
+      "bytes": 3319
+    },
+    {
+      "path": "originals/BC/foot-plate.json",
+      "sha256": "df72fe7f7dc7b49573e085cfc6e7aa2977bf135dc65877cecb72a9dbea82b7db",
+      "bytes": 95
+    },
+    {
+      "path": "originals/BC/bars.csv",
+      "sha256": "804524a0e8f645ed316a72a6d8894b9c2472792bc69a11dc337614f9d4450903",
+      "bytes": 405
+    },
+    {
+      "path": "originals/BC/bars-half.csv",
+      "sha256": "55950218cb0f7300ed8f011aaf854b8cd37f1182f627536bd64770b998b836c1",
+      "bytes": 405
+    },
+    {
+      "path": "originals/BC/frame-half.json",
+      "sha256": "85ed31ef362abce052dee2122f8c2b0d22adfc53dceef4625e794c38a23fa3dd",
+      "bytes": 86
+    },
+    {
+      "path": "originals/BC/frame-full.json",
+      "sha256": "85756a54e5b763b214dbcfed26046808edf18558d885aaa23a1c0b98f83445e1",
+      "bytes": 93
+    },
+    {
+      "path": "swapped/AD-with-BC-ticket.json",
+      "sha256": "697882e8ea17df4267fb18a27afc54a0568c7d4bcb2abdc57ad720ef7422f6f7",
+      "bytes": 3393
+    },
+    {
+      "path": "swapped/AD-incomplete.json",
+      "sha256": "a8be2de08190bf17f093a9a28a4cc2da1864de38f6b551cf226cbafe3f06c0fc",
+      "bytes": 1847
+    },
+    {
+      "path": "archives/frame-BC-BD-half.json",
+      "sha256": "fc5562a7303a8da28f4af469d987005614f826e7a39bd21b854b8a5f833907e2",
+      "bytes": 88
+    },
+    {
+      "path": "archives/frame-BC-BD-full.json",
+      "sha256": "478ffbc531966532a05bc5d9554150a06c883bacdb2199ad3ea083a1976332ae",
+      "bytes": 95
+    },
+    {
+      "path": "work-orders/WO-BC-BD.json",
+      "sha256": "ed4ed2f6dd5c086f4c4ab2d294e68b1f8a6b47efac82dafbb323ce867234fda7",
+      "bytes": 24486
+    },
+    {
+      "path": "archives/frame-BC-BC-full.json",
+      "sha256": "8c5b45c559ff38706f5db2d49a9e15fe5c777505b7ac3fade4448d925762b629",
+      "bytes": 95
+    },
+    {
+      "path": "work-orders/WO-BC-BC.json",
+      "sha256": "a70f8342931df60bba2ce0d9747c2a8398ff8765cef0166a66a7808b283e4374",
+      "bytes": 23385
+    },
+    {
+      "path": "sleeves/SC-WO-BC-BD-L3.json",
+      "sha256": "a19fcfd33b46915e269ee52192ec90d5c1a437361c2944eeb61878fef4825dd5",
+      "bytes": 1341
+    },
+    {
+      "path": "sleeves/SC-WO-BC-BD-L5.json",
+      "sha256": "fd16dcc37171d56f7e607a3699eed987923b667774ce473235553945892922fa",
+      "bytes": 1347
+    },
+    {
+      "path": "sleeves/SC-WO-BC-BD-MISSING.json",
+      "sha256": "53b2e46cc16cdb8dc070ab5963fd720827051fab6451a50d6b99d04db05e28ff",
+      "bytes": 1191
+    }
+  ]
+}

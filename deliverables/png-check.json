@@ -1,0 +1,17 @@
+{
+  "footSize": [
+    560,
+    304
+  ],
+  "footPixelIdentical": true,
+  "footByteIdentical": true,
+  "footSha256": {
+    "AD": "b9b14938490a374d93eb62d750fb66a88aa3832e4f906435a17b80ee4a6c27e2",
+    "BC": "b9b14938490a374d93eb62d750fb66a88aa3832e4f906435a17b80ee4a6c27e2"
+  },
+  "barsPixelDiffer": true,
+  "barsSha256": {
+    "AD": "34d7c095dce9fc60152271880cf08b1d4891b2f210e2ae3cc7db3e353fbaae53",
+    "BC": "3aa8cb7f6d9fb708f7af41a3085f70031ec44f87ab614c1b2f2160485f7790e7"
+  }
+}

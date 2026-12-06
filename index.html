@@ -1,8 +1,24 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rivet Frame</title><link rel="stylesheet" href="style.css"><script type="module" src="src/app.mjs"></script></head>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rivet Frame · 补强工单台</title><link rel="stylesheet" href="style.css"><script type="module" src="src/app.mjs"></script><script type="module" src="src/stations.mjs"></script></head>
 <body><main>
-<header><h1>Rivet Frame</h1><div class="line"><button id="save">Save frame</button><label class="file">Open frame <input id="open" type="file" accept="application/json,.json"></label></div></header>
+<header class="site-header">
+  <div class="brand"><h1>Rivet Frame</h1><p class="tagline">两套同外形试架 · 原件接收核验 → BC 补强工单 → 侧向套卡复核</p></div>
+  <nav class="tabbar" role="tablist" aria-label="工位">
+    <button class="tab active" id="tab-bench" role="tab" aria-selected="true" data-tab="bench" data-testid="tab-bench">① 原台加载</button>
+    <button class="tab" id="tab-originals" role="tab" aria-selected="false" data-tab="originals" data-testid="tab-originals">② 原件接收</button>
+    <button class="tab" id="tab-wo" role="tab" aria-selected="false" data-tab="wo" data-testid="tab-wo">③ 补强工单</button>
+    <button class="tab" id="tab-sleeve" role="tab" aria-selected="false" data-tab="sleeve" data-testid="tab-sleeve">④ 套卡复核</button>
+  </nav>
+</header>
+
+<!-- ============ 工位 1：原网页试架（装架 / 两档手柄 / 脚图 / 杆图 / 杆票 / 班档，原算法不变） ============ -->
+<section class="tabpanel active" id="panel-bench" role="tabpanel" aria-labelledby="tab-bench" data-testid="panel-bench">
+<div class="bench-toolbar line">
+  <button id="save" data-testid="bench-save">Save frame</button>
+  <label class="file">Open frame <input id="open" type="file" accept="application/json,.json" data-testid="bench-open"></label>
+  <span class="toolbar-hint">保持原来的装架、半程加载、原脚反力图、原杆图、原杆票与班档；负载手柄仍是两档真实动作。</span>
+</div>
 <div class="layout">
 <section class="visual" aria-labelledby="board-title">
 <div class="line heading"><h2 id="board-title">Test bay</h2><label class="view">View <select id="view"><option value="bars">Bar forces</option><option value="feet">Foot plate</option></select></label></div>
@@ -15,6 +31,118 @@
 <dl><dt>Load steps</dt><dd id="step"></dd><dt>Applied at D (x, y)</dt><dd id="load"></dd><dt>Reaction at A (x, y)</dt><dd id="supportA"></dd><dt>Reaction at B (x, y)</dt><dd id="supportB"></dd><dt>D displacement (x, y)</dt><dd id="d-shift"></dd><dt>Material</dt><dd id="material"></dd><dt>Compliance work</dt><dd id="work"></dd></dl>
 </section></div>
 <section class="tape" aria-labelledby="tape-title"><h2 id="tape-title">Bar tape</h2><table><thead><tr><th>Bar</th><th>Area</th><th>Axial force</th><th>State</th></tr></thead><tbody id="tape"></tbody></table></section>
-<footer class="line"><button id="feet">Foot PNG</button><button id="bars">Bar PNG</button><button id="csv">Bar CSV</button><p id="status" role="status"></p></footer>
+<footer class="line bench-footer"><button id="feet">Foot PNG</button><button id="bars">Bar PNG</button><button id="csv">Bar CSV</button><p id="status" role="status"></p></footer>
+</section>
+
+<!-- ============ 工位 2：原件接收 ============ -->
+<section class="tabpanel" id="panel-originals" role="tabpanel" aria-labelledby="tab-originals" data-testid="panel-originals">
+  <div class="station-head">
+    <h2>原件接收站 · 两套同外形原台（AD / BC）</h2>
+    <p>核真实拓扑、实际负载与各杆轴力符号。两张原脚图可以逐像相同（左脚 (−6,−4.5)、右脚 (0,12.5)），但 AD 真拉 7.5、BC 真压 7.5；脚图相同也必须能拒绝串架杆票，并能从同一完整配置重算含真零杆的原杆，零不得当漏读。完整原件随 <code>deliverables/</code> 箱到，打开本页自动核验。</p>
+    <div class="line station-actions">
+      <button class="secondary" id="orig-reload" data-testid="orig-reload">重新接收随箱 AD/BC 原件</button>
+      <label class="file">选择原件 JSON 核验 <input id="orig-file" type="file" accept="application/json,.json" data-testid="orig-file"></label>
+      <button class="warn" id="orig-swap-demo" data-testid="orig-swap-demo">演练：AD 脚图配 BC 杆票（应拒）</button>
+      <button class="warn" id="orig-incomplete-demo" data-testid="orig-incomplete-demo">演练：原件不完整（应待补）</button>
+    </div>
+    <div id="orig-pair-summary" class="pair-summary" data-testid="orig-pair-summary" aria-live="polite"></div>
+  </div>
+  <div class="orig-grid" id="orig-cards" data-testid="orig-cards"></div>
+  <div class="panel-card">
+    <h3>两张原脚反力图 · 逐像比对</h3>
+    <div class="foot-compare">
+      <figure><img id="foot-img-AD" src="deliverables/originals/AD/foot.png" alt="AD 原脚反力图" data-testid="foot-img-AD"><figcaption>AD 原脚图 <a href="deliverables/originals/AD/foot.png" download>PNG</a></figcaption></figure>
+      <figure><img id="foot-img-BC" src="deliverables/originals/BC/foot.png" alt="BC 原脚反力图" data-testid="foot-img-BC"><figcaption>BC 原脚图 <a href="deliverables/originals/BC/foot.png" download>PNG</a></figcaption></figure>
+    </div>
+    <div id="orig-image-check" class="image-check" data-testid="orig-image-check">正在比对两张脚图像素与哈希…</div>
+  </div>
+  <div class="panel-card demo-box" id="orig-demo-box" hidden>
+    <h3 id="orig-demo-title"></h3>
+    <div id="orig-demo-report"></div>
+  </div>
+</section>
+
+<!-- ============ 工位 3：补强工单 ============ -->
+<section class="tabpanel" id="panel-wo" role="tabpanel" aria-labelledby="tab-wo" data-testid="panel-wo">
+  <div class="station-head">
+    <h2>补强工单站 · BC 架实际补强</h2>
+    <p>每杆 E=100、原截面面积 1，允许至多把一根杆实换为面积 2 的圆杆。材量 <b>M=Σ L·A</b>（各杆实际长度乘实际面积）；柔度 <b>C=满载 F·u = Σ N²L/(EA)</b>。限值：<b>C ≤ 7.6</b>，任一杆 <b>|σ|=|N|/A ≤ 9</b>。下表比较全部真实装法；只把两项都被已合格装法压住的方案标为支配，不把它们当最优。</p>
+  </div>
+  <div class="panel-card">
+    <h3>真实装法比较表</h3>
+    <div class="table-scroll"><table id="wo-table" data-testid="wo-table">
+      <thead><tr><th>装法</th><th>加粗杆</th><th>实材量 M</th><th>柔度 C=F·u</th><th>ΣN²L/EA</th><th>最大 |σ|（杆）</th><th>限值判定</th><th>多目标判定</th><th>操作</th></tr></thead>
+      <tbody id="wo-rows"></tbody>
+    </table></div>
+    <p class="formula-note">轴力由刚度法整体求解（静定架换杆只改位移不改轴力）；支座反力仅进入脚板，绝不把外反力配成杆力。初始架与单杆可伸缩量仍由原求解器正常解算（见首页测试 30 项）。</p>
+  </div>
+  <div class="choice-grid" id="wo-choice-cards" data-testid="wo-choice-cards"></div>
+  <div class="panel-card wo-desk">
+    <h3>工单执行台 · 采用后用实际加载手柄两档完成</h3>
+    <div class="line wo-desk-head"><span class="wo-id" id="wo-desk-id" data-testid="wo-desk-id">尚未采纳工单</span><span class="badge" id="wo-desk-status">—</span></div>
+    <dl class="wo-readouts">
+      <dt>架型 / 粗杆</dt><dd id="wo-desk-config" data-testid="wo-desk-config">—</dd>
+      <dt>加载档数（真实手柄）</dt><dd id="wo-step" data-testid="wo-step">0 / 2</dd>
+      <dt>D 实际负载</dt><dd id="wo-load">0, 0</dd>
+      <dt>实材量 M</dt><dd id="wo-material">—</dd>
+      <dt>当前档柔度 C</dt><dd id="wo-work">—</dd>
+      <dt>BC 杆轴力（符号）</dt><dd id="wo-bc-force">—</dd>
+    </dl>
+    <div class="line actions">
+      <button id="wo-advance" class="primary" data-testid="wo-advance" disabled>应用下一半加载</button>
+      <button id="wo-save" data-testid="wo-save" disabled>存档当前班档 frame.json</button>
+      <label class="file">重开班档 <input id="wo-open" type="file" accept="application/json,.json" data-testid="wo-open" disabled></label>
+      <button id="wo-sign" class="primary" data-testid="wo-sign" disabled>签认完工</button>
+      <button id="wo-export" data-testid="wo-export" disabled>导出工单 JSON</button>
+    </div>
+    <p class="hint" id="wo-desk-hint">先在比较表或选择卡上“采纳”一种装法建立工单；第一档半载后可存档、重开，再用同一手柄到满载并签认。更换实际布局或粗杆会生成新工单，旧配置与签认仍在班档台账中可找回。</p>
+    <div id="wo-signoffs" class="signoff-list"></div>
+  </div>
+  <div class="panel-card">
+    <h3>工单班档 · 已完成配置与签认可找回</h3>
+    <div class="ledger-groups">
+      <div><h4>随档工单（交付件）</h4><div id="wo-canonical-list" class="ledger-list" data-testid="wo-canonical-list"></div></div>
+      <div><h4>本机台账（本浏览器签认记录）</h4><div id="wo-ledger" class="ledger-list" data-testid="wo-ledger"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工位 4：套卡复核 ============ -->
+<section class="tabpanel" id="panel-sleeve" role="tabpanel" aria-labelledby="tab-sleeve" data-testid="panel-sleeve">
+  <div class="station-head">
+    <h2>下一站 · 侧向保护套核 BC 受压失稳</h2>
+    <p>接收同一已正确完工的 BC 架：<b>WO-BC-BD</b>——同一张只加粗 BD 的真满载工单。BC 仍为 A=1 实圆杆，重算真实轴力 <b>N_BC = −7.5</b>（压）。套卡给实测等效无支撑长度 L_eff；压杆欧拉限 <b>P_cr = π² E I / L_eff²</b>，实圆杆 <b>I = A²/(4π)</b>。从同一工单换两张独立套卡：长度 3 应收，长度 5 应退；缺套读数待补；拉杆不按受压判。</p>
+  </div>
+  <div class="sleeve-grid">
+    <div class="panel-card source-card">
+      <h3>来源架快照（只读）</h3>
+      <label class="source-label">选择已完工工单
+        <select id="sl-source" data-testid="sl-source"></select>
+      </label>
+      <dl class="wo-readouts" id="sl-source-readouts" data-testid="sl-source-readouts"></dl>
+      <p class="hint" id="sl-source-note">套卡只引用工单与完整配置，不修改原始架和加载记录；每次发卡都是独立记录。</p>
+    </div>
+    <div class="panel-card issue-card">
+      <h3>套卡读数与判定</h3>
+      <label class="length-input">套卡实测等效无支撑长度 L_eff
+        <input id="sl-length" type="number" step="0.01" min="0" placeholder="例如 3" data-testid="sl-length">
+        <span class="length-note">用套卡实测长度；不要填 B–C 两支座间原杆长 5</span>
+      </label>
+      <div class="line actions sleeve-actions">
+        <button id="sl-evaluate" class="primary" data-testid="sl-evaluate">按读数复核</button>
+        <button id="sl-issue-l3" data-testid="sl-issue-l3">签发 L=3 卡（预期收）</button>
+        <button id="sl-issue-l5" data-testid="sl-issue-l5">签发 L=5 卡（预期退）</button>
+        <button id="sl-issue-missing" data-testid="sl-issue-missing">缺读数（待补）</button>
+        <button id="sl-trap" class="warn" data-testid="sl-trap">防错演练：压力错填成正拉</button>
+      </div>
+      <div id="sl-result" class="sleeve-result" data-testid="sl-result" aria-live="polite">填写套卡实测长度后点“按读数复核”；或直接签发两张标准卡。</div>
+    </div>
+  </div>
+  <div class="panel-card">
+    <h3>套卡台账（独立卡片，可点开复核实际判定）</h3>
+    <div id="sl-cards" class="card-grid" data-testid="sl-cards"></div>
+  </div>
+</section>
+
 <canvas id="snapshot" width="560" height="304" hidden></canvas>
 </main></body></html>

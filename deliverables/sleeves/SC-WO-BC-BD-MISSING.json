@@ -1,0 +1,42 @@
+{
+  "schema": "rivet-frame/sleeve-card@1",
+  "status": "pending",
+  "verdict": "待补",
+  "reason": "missing-effective-length",
+  "barId": "BC",
+  "signedAxial": -7.500000000000007,
+  "compressionPressure": 7.500000000000007,
+  "area": 1,
+  "modulus": 100,
+  "momentInertia": 0.07957747154594767,
+  "barLength": 5,
+  "note": "套卡未给实测等效无支撑长度，先待补读数，不得用原杆长代替；实际压力与截面已从同一工单重算留档。",
+  "source": {
+    "workOrderId": "WO-BC-BD",
+    "workOrderSchema": "rivet-frame/work-order@1",
+    "config": {
+      "layout": "BC",
+      "heavy": "BD"
+    },
+    "steps": 2,
+    "load": [
+      6,
+      -8
+    ],
+    "barRecomputed": {
+      "axial": -7.500000000000007,
+      "area": 1,
+      "length": 5,
+      "stress": -7.500000000000007
+    }
+  },
+  "cardId": "SC-WO-BC-BD-MISSING",
+  "kind": "lateral-protection-sleeve-card",
+  "issuedAt": "2026-12-05T10:10:00Z",
+  "formula": {
+    "euler": "P_cr = pi^2 * E * I / L_eff^2",
+    "roundI": "I = A^2 / (4*pi)",
+    "lengthUsed": "effectiveLength (measured on the sleeve card)",
+    "lengthNotUsed": "barLength between B and C (geometric original length 5)"
+  }
+}
